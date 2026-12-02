@@ -2,15 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hugo Thimonier</title>
+    <meta name="description" content="Hugo Thimonier — Applied AI Scientist at Mistral. PhD in Computer Science (CentraleSupélec / LISN). Research on anomaly detection, self-supervised learning, deep learning for tabular data, and multimodal LLMs.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hugothimonier.github.io/">
+    <meta property="og:title" content="Hugo Thimonier">
+    <meta property="og:description" content="Applied AI Scientist at Mistral — PhD in Computer Science. Research on anomaly detection, self-supervised learning, tabular deep learning, and multimodal LLMs.">
+    <meta property="og:image" content="https://hugothimonier.github.io/content/media/new-thumbnail.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Hugo Thimonier">
+    <meta name="twitter:description" content="Applied AI Scientist at Mistral — PhD in Computer Science. Research on anomaly detection, self-supervised learning, tabular deep learning, and multimodal LLMs.">
 
-    <link rel='icon' href='./content/media/logo300.png' type='image/png'>
+    <link rel='icon' href='./content/media/favicon.png' type='image/png'>
     <link href="./css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.rawgit.com/jpswalsh/academicons/master/css/academicons.min.css">
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <link rel="stylesheet" href="./assets/academicons/css/academicons.min.css">
+    <style>
+        /* Keep anchored sections clear of the fixed navbar */
+        #news, #research { scroll-margin-top: 70px; }
+    </style>
 </head>
 
 <body>
@@ -48,7 +59,7 @@
     <div class="row">
         <div class="col-md-3">
             <a class="thumbnail">
-                <img src="./content/media/thumbnail.png"
+                <img src="./content/media/new-thumbnail.jpg"
                      alt="Hugo Thimonier" class="picture" style="max-width: 80%; height: auto;  border-radius: 
                      50%; display: block; margin: 0 auto;" >
             </a>
@@ -144,7 +155,31 @@
     </div>
     <!-- End news header -->
 
-    <!-- EmoSLLM 2025-->
+    <!-- Clipstral 2026-->
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
+            <span class="label label-2026">11 / 2026</span>
+        </div>
+        <div class="col-xs-12 col-sm-10 col-md-10">
+            Our latest work on multimodal embeddings, <a href="https://arxiv.org/abs/2611.40240" target="_blank" rel="noopener noreferrer">Clipstral: Image, Video, and Multilingual Text Embedder</a> is
+            now on arXiv!
+        </div>
+    </div>
+
+    <!-- PAdaNorm 2026-->
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
+            <span class="label label-2026">10 / 2026</span>
+        </div>
+        <div class="col-xs-12 col-sm-10 col-md-10">
+            Our latest work on conditioning transformer-based PDE surrogates, <a href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer">One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates</a> is
+            now on arXiv!
+        </div>
+    </div>
+
+    <!-- Applied Scientist Mistral 2026-->
 
     <div class="row">
         <div class="col-xs-12 col-sm-2 col-md-2 date-column">
@@ -292,11 +327,113 @@
         <div class="col-md-12">
             <h2>Research</h2>
 
+             <!-- Clipstral 2026 -->
+             <div class="row">
+                <div class="col-xs-10 col-sm-4 col-md-4">
+                    <a class="thumbnail">
+                        <img src="./content/media/clipstral.png" width="783" height="283" loading="lazy"
+                             alt="Clipstral: Image, Video, and Multilingual Text Embedder">
+                    </a>
+                </div>
+                <div class="col-xs-12 col-sm-8 col-md-8">
+                    <strong>Clipstral: Image, Video, and Multilingual Text Embedder</strong> </br>
+                    Umberto Tomasini, Federico Baldassarre, Rupert Menneer, Matthieu Futeral, Josselin Somerville Roberts, Matthieu André, <u>Hugo Thimonier</u>, Sean Cha, Kilian Tep, Emmanuel Gottlob, Tomas Hodan, Sagar Vaze, et al.<br>
+                    <em>arXiv, 2026.</em><br>
+                    <a href="https://arxiv.org/abs/2611.40240" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs" rel="noopener noreferrer">pdf</button></a>
+                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex7">
+                        bibtex
+                    </button>
+                    <div id="bibtex7" class="collapse">
+                        <!-- Hidden message that will appear when BibTeX is shown -->
+                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
+                            Click anywhere on the box bellow to highlight complete record.
+                        </div>
+                        <pre class="bibtex-pre"><tt>@misc{clipstral2026,
+    title={Clipstral: Image, Video, and Multilingual Text Embedder},
+    author={Tomasini, Umberto and Baldassarre, Federico and Menneer, Rupert and Futeral, Matthieu and Somerville Roberts, Josselin and André, Matthieu and Thimonier, Hugo and Cha, Sean and Tep, Kilian and Gottlob, Emmanuel and Hodan, Tomas and Vaze, Sagar and others},
+    year={2026},
+    eprint={2611.40240},
+    archivePrefix={arXiv},
+    primaryClass={cs.CV},
+    url={https://arxiv.org/abs/2611.40240},
+    }</tt></pre>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
+                            data-target="#abstract7">abstract
+                    </button>
+                    <div id="abstract7" class="collapse">
+                        <p style="text-align: justify;">
+                            Embedding images, videos and text in a shared space enables retrieval, curation and zero-shot classification over large media collections.
+                            Real collections are heterogeneous, with images and videos across a wide range of resolutions and descriptions that can be long and multilingual.
+                            Yet, no compact open model excels at both retrieval and classification across this full range. We introduce Clipstral, a 1.2B open-weight dual encoder built for this setting.
+                            The vision tower is a vision transformer that can process images at their native resolution and aspect ratio, and extends to video through a lightweight spatio-temporal encoder that attends jointly to the patch tokens of all frames; the text tower embeds text of any length in many languages.
+                            Under one zero-shot protocol covering 37 image and video benchmarks at four resolutions, we compare Clipstral with 13 open-weight encoders up to 4B parameters.
+                            Clipstral is the strongest image and video retriever, leading on long-caption and multilingual retrieval, and ranks second on image and video classification, behind models 1.7–2× larger.
+                            Accuracy holds across all tested resolutions (224–1036 px), and the model pushes the accuracy–size Pareto frontier for image and video classification and retrieval.
+                            We also introduce V∗-classification, a zero-shot benchmark of small details in native high-resolution images.
+                            On full images, every evaluated model scores within 10 points of chance on this benchmark, exposing fine-detail recognition as an open problem.
+                            The model weights, inference code and benchmark are released under an open license.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- end of Clipstral 2026 -->
+
+             <!-- PAdaNorm 2026 -->
+             <div class="row">
+                <div class="col-xs-10 col-sm-4 col-md-4">
+                    <a class="thumbnail">
+                        <img src="./content/media/padanorm.png" width="1446" height="968" loading="lazy" style="max-width: 75%; margin: 0 auto;"
+                             alt="One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates">
+                    </a>
+                </div>
+                <div class="col-xs-12 col-sm-8 col-md-8">
+                    <strong>One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates</strong> </br>
+                    Emmanuel Gottlob, <u>Hugo Thimonier</u>, Ludovico Buizza, August Martens, Alexandre Gavaudan, Thiago Guzella<br>
+                    <em>arXiv, 2026.</em><br>
+                    <a href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs" rel="noopener noreferrer">pdf</button></a>
+                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex8">
+                        bibtex
+                    </button>
+                    <div id="bibtex8" class="collapse">
+                        <!-- Hidden message that will appear when BibTeX is shown -->
+                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
+                            Click anywhere on the box bellow to highlight complete record.
+                        </div>
+                        <pre class="bibtex-pre"><tt>@misc{gottlob2026onewaycoupling,
+    title={One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates},
+    author={Gottlob, Emmanuel and Thimonier, Hugo and Buizza, Ludovico and Martens, August and Gavaudan, Alexandre and Guzella, Thiago},
+    year={2026},
+    eprint={2610.14687},
+    archivePrefix={arXiv},
+    primaryClass={cs.LG},
+    url={https://arxiv.org/abs/2610.14687},
+    }</tt></pre>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
+                            data-target="#abstract8">abstract
+                    </button>
+                    <div id="abstract8" class="collapse">
+                        <p style="text-align: justify;">
+                            Many physical systems exhibit one-way coupling: exogenous fields such as medium density or obstacle geometry influence the dynamics without being affected by them.
+                            We investigate how explicitly representing these fields can improve the accuracy and computational efficiency of transformer-based PDE surrogates.
+                            Building on spatially adaptive normalization, we introduce Patchwise Adaptive Normalization (PAdaNorm), which partitions exogenous fields into patches aligned with the state tokenization.
+                            We evaluate PAdaNorm on datasets from three different domains, using a Walrus-inspired transformer architecture.
+                            Across the three PDE families, PAdaNorm is on par with or up to 16% better than parameter-matched baselines in mean long-horizon variance-scaled RMSE on 60-step autoregressive rollouts.
+                            We also find that PAdaNorm better maintains hard physical constraints over long rollouts, such as preventing flow into impenetrable solid regions in porous media.
+                            When the conditioning is static, PAdaNorm caches the conditioning embeddings once and reuses them across the entire rollout, reducing inference FLOPs per step by up to 36% compared with parameter-matched baselines.
+                            An ablation over eight conditioning variants shows that modulating a single attention axis (temporal or spatial) suffices and that a lightweight shared MLP across blocks remains competitive with per-block projections.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- end of PAdaNorm 2026 -->
+
              <!-- EmoSLLM 2025 -->
              <div class="row">
                 <div class="col-xs-10 col-sm-4 col-md-4">
                     <a class="thumbnail">
-                        <img src="./content/media/emosllm_.png"
+                        <img src="./content/media/emosllm_.png" width="2428" height="962" loading="lazy"
                              alt="EmoSLLM: Parameter-Efficient Adaptation of LLMs for Speech Emotion Recognition">
                     </a>
                 </div>
@@ -359,7 +496,7 @@
              <div class="row">
                 <div class="col-xs-10 col-sm-4 col-md-4">
                     <a class="thumbnail">
-                        <img src="./content/media/t_jepa.png"
+                        <img src="./content/media/t_jepa.png" width="2554" height="1532" loading="lazy"
                              alt="T-JEPA: Augmentation-Free Self-Supervised Learning for Tabular Data">
                     </a>
                 </div>
@@ -424,7 +561,7 @@
              <div class="row">
                 <div class="col-xs-10 col-sm-4 col-md-4">
                     <a class="thumbnail">
-                        <img src="./content/media/miniature_making_param.png"
+                        <img src="./content/media/miniature_making_param.png" width="1896" height="852" loading="lazy"
                              alt="Making Parametric Anomaly Detection on Tabular Data Non-Parametric Again">
                     </a>
                 </div>
@@ -488,7 +625,7 @@
                     <div class="row">
                         <div class="col-xs-10 col-sm-4 col-md-4">
                             <a class="thumbnail">
-                                <img src="./content/media/NPT-AD.png"
+                                <img src="./content/media/NPT-AD.png" width="1492" height="579" loading="lazy"
                                      alt="NPT-AD">
                             </a>
                         </div>
@@ -555,7 +692,7 @@
             <div class="row">
                 <div class="col-xs-10 col-sm-4 col-md-4">
                     <a class="thumbnail">
-                        <img src="./content/media/tracinad.png"
+                        <img src="./content/media/tracinad.png" width="1502" height="902" loading="lazy"
                              alt="TracInAD">
                     </a>
                 </div>
@@ -614,7 +751,7 @@
             <div class="row">
                 <div class="col-xs-10 col-sm-4 col-md-4">
                     <a class="thumbnail">
-                        <img src="./content/media/icme2021_miniature.PNG"
+                        <img src="./content/media/icme2021_miniature.PNG" width="1280" height="731" loading="lazy"
                              alt="Learning Long Term Style Preserving Blind Video Temporal Consistency">
                     </a>
                 </div>
