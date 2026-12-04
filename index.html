@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hugo Thimonier</title>
+    <title>Hugo Thimonier — Applied AI Scientist</title>
     <meta name="description" content="Hugo Thimonier — Applied AI Scientist at Mistral. PhD in Computer Science (CentraleSupélec / LISN). Research on anomaly detection, self-supervised learning, deep learning for tabular data, and multimodal LLMs.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hugothimonier.github.io/">
@@ -14,377 +14,321 @@
     <meta name="twitter:title" content="Hugo Thimonier">
     <meta name="twitter:description" content="Applied AI Scientist at Mistral — PhD in Computer Science. Research on anomaly detection, self-supervised learning, tabular deep learning, and multimodal LLMs.">
 
-    <link rel='icon' href='./content/media/favicon.png' type='image/png'>
-    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="./content/media/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
     <link rel="stylesheet" href="./assets/academicons/css/academicons.min.css">
-    <style>
-        /* Keep anchored sections clear of the fixed navbar */
-        #news, #research { scroll-margin-top: 70px; }
+    <link rel="stylesheet" href="./css/style.css">
 
-        /* Interactive 2.5D cursor-following avatar clipped strictly inside the circular frame */
-        .avatar-stage {
-            position: relative;
-            width: 80%;
-            aspect-ratio: 1 / 1;
-            margin: 0 auto;
-            border-radius: 50%;
-            overflow: hidden;
-            -webkit-mask-image: -webkit-radial-gradient(white, black);
-        }
-        .avatar-stage img.picture {
-            display: block;
-            width: 100%;
-            height: 100%;
-            max-width: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        .avatar-stage canvas.avatar-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            display: block;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            pointer-events: none;
-        }
-        .avatar-stage.is-ready canvas.avatar-canvas {
-            opacity: 1;
-        }
-    </style>
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('ht-theme');
+                if (stored === 'dark' || stored === 'light') {
+                    document.documentElement.setAttribute('data-theme', stored);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (_) {}
+        })();
+    </script>
 </head>
 
-<body>
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-<!-- Navigation bar -->
-<div class="navbar navbar-default  navbar-fixed-top bg-info">
-    <div class="container">
-        <div class="navbar-header">
-
-            <button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#navbar-main">
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-        </div>
-        <div class="navbar-collapse collapse" id="navbar-main">
-
-            <ul class="nav navbar-nav navbar-left">
-                <li><a href="#news">News</a></li>
-                <li><a href="#research">Research</a></li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<!-- end of navigation bar -->
-
-<!-- <div style="height:80px;"></div>
-<div style="height:40px;"></div> -->
-
-<!-- CONTENTS -->
-<main id="main-content" class="container">
-    <!-- Aboutme -->
-    <!--<div id="aboutme"></div> -->
-    <div class="row">
-        <div class="col-md-3">
-            <a class="thumbnail">
-                <div class="avatar-stage" id="avatarStage">
-                    <img src="./content/media/new-thumbnail.jpg"
-                         alt="Hugo Thimonier" class="picture">
-                    <canvas class="avatar-canvas" aria-hidden="true"></canvas>
-                </div>
+    <!-- Navigation -->
+    <header class="site-header">
+        <div class="site-container nav-inner">
+            <a href="#top" class="nav-brand">
+                <span class="nav-brand-dot" aria-hidden="true"></span>
+                <span class="nav-brand-text">Hugo Thimonier</span>
             </a>
+
+            <nav class="nav-links" aria-label="Primary">
+                <a class="nav-link" href="#news" data-section="news">News</a>
+                <a class="nav-link" href="#research" data-section="research">Research</a>
+                <a class="nav-link" href="./content/cv/CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </nav>
         </div>
+    </header>
 
-        <div class="col-md-9">
-            <h1 class="text-info">Hugo Thimonier, PhD</h1>
-            <h4 class="text-info">Applied AI Scientist, Mistral</h4>
-            <h5>
-                <!--Email Me--> 
-                <a href="mailto:thimonier.hugo@gmail.com" class="text-info" title="e-Mail"><i
-                        class="fa fa-envelope-square fa-2x"></i></a>
-                <!--Google scholar--> 
-                <a 
-                    href="https://scholar.google.com/citations?user=p1mWlucAAAAJ&hl=fr&oi=ao" 
-                    class="text-info"
-                    title="Google Scholar"
-                    rel="noopener noreferrer"
-                    target="_blank">
-                    <i 
-                        class="ai ai-google-scholar-square ai-2x">
-                    </i>
-                </a>
-                <!--arXiv--> 
-                <a 
-                    href="https://arxiv.org/search/cs?searchtype=author&query=Thimonier,+H" 
-                    class="text-info"
-                    title="ArXiv" 
-                    target="_blank">
-                    <i 
-                        class="ai ai-arxiv-square ai-2x">
-                    </i>
-                </a>
-                <!--GitHub--> 
-                <a 
-                    href="https://github.com/hugothimonier" 
-                    target="_blank" 
-                    class="text-info"
-                    rel="noopener noreferrer"
-                    title="GitHub">
-                    <i
-                        class="fab fa-github-square fa-2x">
-                    </i>
-                </a>
-                <!--Linkedin--> 
-                <a 
-                    href="https://www.linkedin.com/in/hugo-thimonier-65949ba6/" 
-                    class="text-info"
-                    title="LinkedIn"
-                    rel="noopener noreferrer"
-                    target="_blank">
-                    <i 
-                        class="fab fa-linkedin fa-2x">
-                    </i>
-                </a>
-                <!--CV--> 
-                <a 
-                    href="https://github.com/hugothimonier/hugothimonier.github.io/raw/master/content/cv/CV.pdf" 
-                    rel="noopener noreferrer"
-                    class="text-info"
-                    title="Resume"
-                    target="_blank">
-                    <i 
-                        class="fa fa-id-card fa-2x"
-                        aria-hidden="true" 
-                        >
-                    </i>
-                </a>
-            </h5>
+    <!-- Main Content -->
+    <main id="main-content" class="site-container">
+        <!-- Hero / About -->
+        <section class="hero" aria-label="About Hugo Thimonier">
+            <div class="hero-avatar-col">
+                <div class="avatar-frame">
+                    <div class="avatar-stage" id="avatarStage">
+                        <img src="./content/media/new-thumbnail.jpg"
+                             alt="Hugo Thimonier" class="picture">
+                        <canvas class="avatar-canvas" aria-hidden="true"></canvas>
+                    </div>
+                </div>
+            </div>
 
-            <p align="justify">
-                I am currently an Applied AI Scientist at <a href="https://mistral.ai/fr" target="_blank" rel="noopener noreferrer">Mistral</a> working on multimodal LLMs. 
-                I hold a PhD in Computer Science from 
-                <a href="https://www.centralesupelec.fr/fr/le-centre-de-recherche-centralesupelec" target="_blank" rel="noopener noreferrer">CentraleSupélec</a> and the 
-                <a href="https://www.lisn.upsaclay.fr/" target="_blank" rel="noopener noreferrer">LISN</a> Lab. 
-                My current research interest ranges from <b>Anomaly detection</b>, <b>Self-supervised Learning</b>,
-                <b>Deep Learning for tabular data, and multimodal LLMs</b>. 
-                I have received an MSc degree in Statiscial Engineering from 
-                <a href="https://www.ensae.fr/" target="_blank" rel="noopener noreferrer">ENSAE</a>  and studied 
-                as a Normalien at <a href="https://ens-paris-saclay.fr/" target="_blank" rel="noopener noreferrer">ENS Paris-Saclay</a>.
-            </p>
-        </div>
-    </div> 
-    <!-- end of Aboutme -->
+            <div class="hero-content">
+                <h1 class="hero-name">Hugo Thimonier, PhD</h1>
+                <p class="hero-role">
+                    <span>Applied AI Scientist</span>
+                    <span class="hero-role-sep" aria-hidden="true">/</span>
+                    <span class="hero-role-org">Mistral</span>
+                </p>
 
-    <hr>
-
-    <!-- News header-->
-    <div class="row" id="news">
-        <div class="col-md-12">
-            <h2>News</h2>
-        </div>
-    </div>
-    <!-- End news header -->
-
-    <!-- Clipstral 2026-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2026">11 / 2026</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our latest work on multimodal embeddings, <a href="https://arxiv.org/abs/2611.40240" target="_blank" rel="noopener noreferrer">Clipstral: Image, Video, and Multilingual Text Embedder</a> is
-            now on arXiv!
-        </div>
-    </div>
-
-    <!-- PAdaNorm 2026-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2026">10 / 2026</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our latest work on conditioning transformer-based PDE surrogates, <a href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer">One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates</a> is
-            now on arXiv!
-        </div>
-    </div>
-
-    <!-- Applied Scientist Mistral 2026-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2026">01 / 2026</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            I have just joined Mistral as an Applied AI Scientist!
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2025">12 / 2025</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            We went to <a href="https://eurips.cc/" target="_blank" rel="noopener noreferrer">EurIPS</a> to present our latest work, <a href="https://arxiv.org/abs/2508.14130" target="_blank" rel="noopener noreferrer">EmoSLLM</a>, at the workshop on <a href="https://multimodal-rep-learning-for-health.github.io/" target="_blank" rel="noopener noreferrer">Multimodal Representation Learning for Healthcare</a>.
-        </div>
-    </div>
-
-    <!-- EmoSLLM 2025-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2025">08 / 2025</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our latest work on LLM fine-tuning for SER, <a href="https://arxiv.org/abs/2508.14130" target="_blank" rel="noopener noreferrer">EmoSLLM: Parameter-Efficient Adaptation of LLMs for Speech Emotion Recognition</a> is
-            now on arXiv!
-        </div>
-    </div>
-
-
-    <!-- T-JEPA 2025-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2025">01 / 2025</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our latest work on SSL, <a href="https://arxiv.org/abs/2410.05016" target="_blank" rel="noopener noreferrer">T-JEPA: Augmentation Free Self-Supervised Learning for Tabular Data</a> has
-            been accepted at <a href="https://iclr.cc/" target="_blank" rel="noopener noreferrer">ICLR 2025</a> !
-        </div>
-    </div>
-
-    <!-- PhD 2024-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2024">09 / 2024</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            I have successfully defended my PhD in front of a jury composed of 
-            <a href="https://homepages.laas.fr/louise/drupal/node/11" target="_blank" rel="noopener noreferrer">Louise Travé-Massuyès</a>,
-            <a href="https://www.pantheonsorbonne.fr/page-perso/acelisse" target="_blank" rel="noopener noreferrer">Alain Celisse</a>, 
-            <a href="https://ml.informatik.uni-kl.de/people/marius-kloft.php" target="_blank" rel="noopener noreferrer">Marius Kloft</a>,
-            <a href='https://gael-varoquaux.info/' target='_blank' rel="noopener noreferrer">Gaël Varoquaux</a> and 
-            <a href='https://www.mazenalamir.fr/' target='_blank' rel="noopener noreferrer">Alamir Mazen</a>. The final manuscprit is complete and publicly available <a href='https://theses.fr/2024UPASG046' target='_blank' rel="noopener noreferrer">here</a>.  
-        </div>
-    </div>
-
-    <!-- RA-AD CIKM 2024-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2024">07 / 2024</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our paper <a href="https://arxiv.org/abs/2401.17052" target="_blank">Retrieval Augmented Deep Anomaly Detection for Tabular Data</a> 
-            has been accepted at <a href="https://cikm2024.org/" target="_blank">CIKM 2024</a>. See you in Boise (USA)!
-        </div>
-    </div>
-
-    <!-- NPT-AD ICML 2024-->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2024">05 / 2024</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our paper <a href="https://arxiv.org/abs/2305.15121" target="_blank" rel="noopener noreferrer">Beyond Individual Input for Anomaly Detection on Tabular Data</a> 
-            has been accepted at <a href="https://icml.cc/" target="_blank" rel="noopener noreferrer">ICML 2024</a>. See you in Vienna!
-        </div>
-    </div>
-
-    <!-- IJCNN 2022 -->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2022">04 / 2022</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our paper <a href="https://arxiv.org/abs/2205.01362" target="_blank" rel="noopener noreferrer">TracInAD: Measuring Influence for Anomaly Detection</a>
-            has been accepted to <a
-                href="https://wcci2022.org/" target="_blank" rel="noopener noreferrer">IJCNN 2022</a> for oral presentation!
-        </div>
-    </div>
-
-    <!-- PhD 2021 -->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2021">09 / 2021</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            I started my PhD in Computer Science at 
-            <a href="https://www.centralesupelec.fr/fr/le-centre-de-recherche-centralesupelec" target="_blank" rel="noopener noreferrer">CentraleSupélec</a>
-             and <a href="https://www.lisn.upsaclay.fr/" target="_blank" rel="noopener noreferrer">LISN</a>!
-        </div>
-    </div>
-
-    <!-- ICME 2021 -->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2021">02 / 2021</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            Our paper <a href="https://arxiv.org/abs/2103.07278" target="_blank" rel="noopener noreferrer">Learning Long-Term Style-Preserving Blind Video Temporal Consistency</a>
-            has been accepted to <a
-                href="http://2021.ieeeicme.org/2021.ieeeicme.org/index.html" target="_blank" rel="noopener noreferrer">ICME 2021</a> for oral presentation!
-        </div>
-    </div>
-
-    <!-- L'Oreal RI internship -->
-
-    <div class="row">
-        <div class="col-xs-12 col-sm-2 col-md-2 date-column">
-            <span class="label label-2020">06 / 2020</span>
-        </div>
-        <div class="col-xs-12 col-sm-10 col-md-10">
-            I started a 6-month internship as a Deep Learning Scientist in the AI department 
-            at <a href="https://www.loreal.com/fr/science-et-technologie-beaute/recherche-innovation-au-service-beaute/" target="_blank" rel="noopener noreferrer">L'Oreal Research & Innovation</a> under the
-            supervision of <a href="https://scholar.google.com/citations?user=9fFK07IAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Julien Despois</a> and  <a
-                href="https://scholar.google.fr/citations?user=RwyrWEkAAAAJ&hl=fr" target="_blank" rel="noopener noreferrer">Robin Kips</a>.
-        </div>
-    </div>
-    <div style="height:3px;"></div>
-
-    <!-- end of news -->
-    <hr>
-
-
-    <!-- Research -->
-   <div class="row" id="research">
-        <div class="col-md-12">
-            <h2>Research</h2>
-
-             <!-- Clipstral 2026 -->
-             <div class="row">
-                <div class="col-xs-10 col-sm-4 col-md-4">
-                    <a class="thumbnail">
-                        <img src="./content/media/clipstral.png" width="783" height="283" loading="lazy"
-                             alt="Clipstral: Image, Video, and Multilingual Text Embedder">
+                <div class="social-row" aria-label="Links and profiles">
+                    <a href="mailto:thimonier.hugo@gmail.com" class="social-btn" title="Email" aria-label="Email">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://scholar.google.com/citations?user=p1mWlucAAAAJ&hl=fr&oi=ao" class="social-btn" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
+                        <i class="ai ai-google-scholar" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://arxiv.org/search/cs?searchtype=author&query=Thimonier,+H" class="social-btn" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener noreferrer">
+                        <i class="ai ai-arxiv" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/hugothimonier" class="social-btn" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/hugo-thimonier-65949ba6/" class="social-btn" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                    <a href="./content/cv/CV.pdf" class="social-btn social-btn-primary" title="Resume (PDF)" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-file-alt" aria-hidden="true"></i>
+                        <span>CV</span>
                     </a>
                 </div>
-                <div class="col-xs-12 col-sm-8 col-md-8">
-                    <strong>Clipstral: Image, Video, and Multilingual Text Embedder</strong> </br>
-                    Umberto Tomasini, Federico Baldassarre, Rupert Menneer, Matthieu Futeral, Josselin Somerville Roberts, Matthieu André, <u>Hugo Thimonier</u>, Sean Cha, Kilian Tep, Emmanuel Gottlob, Tomas Hodan, Sagar Vaze, et al.<br>
-                    <em>arXiv, 2026.</em><br>
-                    <a href="https://arxiv.org/abs/2611.40240" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs" rel="noopener noreferrer">pdf</button></a>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex7">
-                        bibtex
+
+                <p class="hero-bio">
+                    I am currently an Applied AI Scientist at <a href="https://mistral.ai/fr" target="_blank" rel="noopener noreferrer">Mistral</a> working on multimodal LLMs.
+                    I hold a PhD in Computer Science from
+                    <a href="https://www.centralesupelec.fr/fr/le-centre-de-recherche-centralesupelec" target="_blank" rel="noopener noreferrer">CentraleSupélec</a> and the
+                    <a href="https://www.lisn.upsaclay.fr/" target="_blank" rel="noopener noreferrer">LISN</a> Lab.
+                    My research interests span <strong>anomaly detection</strong>, <strong>self-supervised learning</strong>,
+                    <strong>deep learning for tabular data</strong>, and <strong>multimodal LLMs</strong>.
+                    Previously, I earned an MSc in Statistical Engineering from
+                    <a href="https://www.ensae.fr/" target="_blank" rel="noopener noreferrer">ENSAE</a> and studied
+                    as a Normalien at <a href="https://ens-paris-saclay.fr/" target="_blank" rel="noopener noreferrer">ENS Paris-Saclay</a>.
+                </p>
+
+                <div class="interest-tags" aria-label="Research interests">
+                    <span class="interest-tag">Multimodal LLMs</span>
+                    <span class="interest-tag">Self-Supervised Learning</span>
+                    <span class="interest-tag">Tabular Deep Learning</span>
+                    <span class="interest-tag">Anomaly Detection</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- News -->
+        <section class="section" id="news" aria-labelledby="news-heading">
+            <div class="section-header">
+                <h2 class="section-title" id="news-heading">News</h2>
+            </div>
+
+            <ol class="news-list">
+                <li class="news-item">
+                    <span class="news-date news-date--recent">11 / 2026</span>
+                    <p class="news-text">
+                        Our latest work on multimodal embeddings, <a href="https://arxiv.org/abs/2611.40240" target="_blank" rel="noopener noreferrer">Clipstral: Image, Video, and Multilingual Text Embedder</a> is now on arXiv!
+                    </p>
+                </li>
+
+                <li class="news-item">
+                    <span class="news-date news-date--recent">10 / 2026</span>
+                    <p class="news-text">
+                        Our latest work on conditioning transformer-based PDE surrogates, <a href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer">One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates</a> is now on arXiv!
+                    </p>
+                </li>
+
+                <li class="news-item">
+                    <span class="news-date news-date--recent">01 / 2026</span>
+                    <p class="news-text">
+                        I have just joined Mistral as an Applied AI Scientist!
+                    </p>
+                </li>
+
+                <li class="news-item">
+                    <span class="news-date news-date--recent">12 / 2025</span>
+                    <p class="news-text">
+                        We went to <a href="https://eurips.cc/" target="_blank" rel="noopener noreferrer">EurIPS</a> to present our latest work, <a href="https://arxiv.org/abs/2508.14130" target="_blank" rel="noopener noreferrer">EmoSLLM</a>, at the workshop on <a href="https://multimodal-rep-learning-for-health.github.io/" target="_blank" rel="noopener noreferrer">Multimodal Representation Learning for Healthcare</a>.
+                    </p>
+                </li>
+
+                <li class="news-item">
+                    <span class="news-date news-date--recent">08 / 2025</span>
+                    <p class="news-text">
+                        Our latest work on LLM fine-tuning for SER, <a href="https://arxiv.org/abs/2508.14130" target="_blank" rel="noopener noreferrer">EmoSLLM: Parameter-Efficient Adaptation of LLMs for Speech Emotion Recognition</a> is now on arXiv!
+                    </p>
+                </li>
+
+                <li class="news-item">
+                    <span class="news-date news-date--recent">01 / 2025</span>
+                    <p class="news-text">
+                        Our latest work on SSL, <a href="https://arxiv.org/abs/2410.05016" target="_blank" rel="noopener noreferrer">T-JEPA: Augmentation Free Self-Supervised Learning for Tabular Data</a> has been accepted at <a href="https://iclr.cc/" target="_blank" rel="noopener noreferrer">ICLR 2025</a>!
+                    </p>
+                </li>
+
+                <!-- Older updates collapsed by default -->
+                <li class="news-item is-hidden" data-news-older="true">
+                    <span class="news-date news-date--mid">09 / 2024</span>
+                    <p class="news-text">
+                        I have successfully defended my PhD in front of a jury composed of
+                        <a href="https://homepages.laas.fr/louise/drupal/node/11" target="_blank" rel="noopener noreferrer">Louise Travé-Massuyès</a>,
+                        <a href="https://www.pantheonsorbonne.fr/page-perso/acelisse" target="_blank" rel="noopener noreferrer">Alain Celisse</a>,
+                        <a href="https://ml.informatik.uni-kl.de/people/marius-kloft.php" target="_blank" rel="noopener noreferrer">Marius Kloft</a>,
+                        <a href="https://gael-varoquaux.info/" target="_blank" rel="noopener noreferrer">Gaël Varoquaux</a> and
+                        <a href="https://www.mazenalamir.fr/" target="_blank" rel="noopener noreferrer">Alamir Mazen</a>. The final manuscript is complete and publicly available <a href="https://theses.fr/2024UPASG046" target="_blank" rel="noopener noreferrer">here</a>.
+                    </p>
+                </li>
+
+                <li class="news-item is-hidden" data-news-older="true">
+                    <span class="news-date news-date--mid">07 / 2024</span>
+                    <p class="news-text">
+                        Our paper <a href="https://arxiv.org/abs/2401.17052" target="_blank" rel="noopener noreferrer">Retrieval Augmented Deep Anomaly Detection for Tabular Data</a>
+                        has been accepted at <a href="https://cikm2024.org/" target="_blank" rel="noopener noreferrer">CIKM 2024</a>. See you in Boise (USA)!
+                    </p>
+                </li>
+
+                <li class="news-item is-hidden" data-news-older="true">
+                    <span class="news-date news-date--mid">05 / 2024</span>
+                    <p class="news-text">
+                        Our paper <a href="https://arxiv.org/abs/2305.15121" target="_blank" rel="noopener noreferrer">Beyond Individual Input for Anomaly Detection on Tabular Data</a>
+                        has been accepted at <a href="https://icml.cc/" target="_blank" rel="noopener noreferrer">ICML 2024</a>. See you in Vienna!
+                    </p>
+                </li>
+
+                <li class="news-item is-hidden" data-news-older="true">
+                    <span class="news-date">04 / 2022</span>
+                    <p class="news-text">
+                        Our paper <a href="https://arxiv.org/abs/2205.01362" target="_blank" rel="noopener noreferrer">TracInAD: Measuring Influence for Anomaly Detection</a>
+                        has been accepted to <a href="https://wcci2022.org/" target="_blank" rel="noopener noreferrer">IJCNN 2022</a> for oral presentation!
+                    </p>
+                </li>
+
+                <li class="news-item is-hidden" data-news-older="true">
+                    <span class="news-date">09 / 2021</span>
+                    <p class="news-text">
+                        I started my PhD in Computer Science at
+                        <a href="https://www.centralesupelec.fr/fr/le-centre-de-recherche-centralesupelec" target="_blank" rel="noopener noreferrer">CentraleSupélec</a>
+                        and <a href="https://www.lisn.upsaclay.fr/" target="_blank" rel="noopener noreferrer">LISN</a>!
+                    </p>
+                </li>
+
+                <li class="news-item is-hidden" data-news-older="true">
+                    <span class="news-date">02 / 2021</span>
+                    <p class="news-text">
+                        Our paper <a href="https://arxiv.org/abs/2103.07278" target="_blank" rel="noopener noreferrer">Learning Long-Term Style-Preserving Blind Video Temporal Consistency</a>
+                        has been accepted to <a href="http://2021.ieeeicme.org/2021.ieeeicme.org/index.html" target="_blank" rel="noopener noreferrer">ICME 2021</a> for oral presentation!
+                    </p>
+                </li>
+
+                <li class="news-item is-hidden" data-news-older="true">
+                    <span class="news-date">06 / 2020</span>
+                    <p class="news-text">
+                        I started a 6-month internship as a Deep Learning Scientist in the AI department
+                        at <a href="https://www.loreal.com/fr/science-et-technologie-beaute/recherche-innovation-au-service-beaute/" target="_blank" rel="noopener noreferrer">L'Oreal Research &amp; Innovation</a> under the
+                        supervision of <a href="https://scholar.google.com/citations?user=9fFK07IAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Julien Despois</a> and
+                        <a href="https://scholar.google.fr/citations?user=RwyrWEkAAAAJ&hl=fr" target="_blank" rel="noopener noreferrer">Robin Kips</a>.
+                    </p>
+                </li>
+            </ol>
+
+            <div class="news-toggle-wrap">
+                <button type="button" class="news-toggle-btn" id="newsToggleBtn" aria-expanded="false">
+                    <span class="news-toggle-label">Show 7 earlier updates (2020–2024)</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Research -->
+        <section class="section" id="research" aria-labelledby="research-heading">
+            <div class="section-header">
+                <h2 class="section-title" id="research-heading">Research</h2>
+
+                <div class="filter-bar" role="group" aria-label="Filter publications by topic">
+                    <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (8)</button>
+                    <button type="button" class="filter-pill" data-filter="multimodal" aria-pressed="false">Multimodal &amp; LLMs</button>
+                    <button type="button" class="filter-pill" data-filter="tabular" aria-pressed="false">Tabular &amp; SSL</button>
+                    <button type="button" class="filter-pill" data-filter="anomaly" aria-pressed="false">Anomaly Detection</button>
+                    <button type="button" class="filter-pill" data-filter="vision-physics" aria-pressed="false">Vision &amp; Physics</button>
+                </div>
+            </div>
+
+            <div class="pub-list">
+                <!-- Clipstral 2026 -->
+                <article class="pub-card" data-topics="multimodal vision-physics">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for Clipstral">
+                        <img src="./content/media/clipstral.png" width="783" height="283" loading="lazy"
+                             alt="Clipstral: Image, Video, and Multilingual Text Embedder">
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
                     </button>
-                    <div id="bibtex7" class="collapse">
-                        <!-- Hidden message that will appear when BibTeX is shown -->
-                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                            Click anywhere on the box bellow to highlight complete record.
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge venue-badge--preprint">arXiv 2026</span>
                         </div>
-                        <pre class="bibtex-pre"><tt>@misc{clipstral2026,
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/abs/2611.40240" target="_blank" rel="noopener noreferrer">Clipstral: Image, Video, and Multilingual Text Embedder</a>
+                        </h3>
+                        <p class="pub-authors">
+                            Umberto Tomasini, Federico Baldassarre, Rupert Menneer, Matthieu Futeral, Josselin Somerville Roberts, Matthieu André, <span class="author-me">Hugo Thimonier</span>, Sean Cha, Kilian Tep, Emmanuel Gottlob, Tomas Hodan, Sagar Vaze, et al.
+                        </p>
+                        <p class="pub-venue">arXiv, 2026.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/abs/2611.40240" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract7" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex7" aria-expanded="false">BibTeX</button>
+                        </div>
+
+                        <div id="abstract7" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                Embedding images, videos and text in a shared space enables retrieval, curation and zero-shot classification over large media collections.
+                                Real collections are heterogeneous, with images and videos across a wide range of resolutions and descriptions that can be long and multilingual.
+                                Yet, no compact open model excels at both retrieval and classification across this full range. We introduce Clipstral, a 1.2B open-weight dual encoder built for this setting.
+                                The vision tower is a vision transformer that can process images at their native resolution and aspect ratio, and extends to video through a lightweight spatio-temporal encoder that attends jointly to the patch tokens of all frames; the text tower embeds text of any length in many languages.
+                                Under one zero-shot protocol covering 37 image and video benchmarks at four resolutions, we compare Clipstral with 13 open-weight encoders up to 4B parameters.
+                                Clipstral is the strongest image and video retriever, leading on long-caption and multilingual retrieval, and ranks second on image and video classification, behind models 1.7–2× larger.
+                                Accuracy holds across all tested resolutions (224–1036 px), and the model pushes the accuracy–size Pareto frontier for image and video classification and retrieval.
+                                We also introduce V∗-classification, a zero-shot benchmark of small details in native high-resolution images.
+                                On full images, every evaluated model scores within 10 points of chance on this benchmark, exposing fine-detail recognition as an open problem.
+                                The model weights, inference code and benchmark are released under an open license.
+                            </p>
+                        </div>
+
+                        <div id="bibtex7" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@misc{clipstral2026,
     title={Clipstral: Image, Video, and Multilingual Text Embedder},
     author={Tomasini, Umberto and Baldassarre, Federico and Menneer, Rupert and Futeral, Matthieu and Somerville Roberts, Josselin and André, Matthieu and Thimonier, Hugo and Cha, Sean and Tep, Kilian and Gottlob, Emmanuel and Hodan, Tomas and Vaze, Sagar and others},
     year={2026},
@@ -392,51 +336,63 @@
     archivePrefix={arXiv},
     primaryClass={cs.CV},
     url={https://arxiv.org/abs/2611.40240},
-    }</tt></pre>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                            data-target="#abstract7">abstract
-                    </button>
-                    <div id="abstract7" class="collapse">
-                        <p style="text-align: justify;">
-                            Embedding images, videos and text in a shared space enables retrieval, curation and zero-shot classification over large media collections.
-                            Real collections are heterogeneous, with images and videos across a wide range of resolutions and descriptions that can be long and multilingual.
-                            Yet, no compact open model excels at both retrieval and classification across this full range. We introduce Clipstral, a 1.2B open-weight dual encoder built for this setting.
-                            The vision tower is a vision transformer that can process images at their native resolution and aspect ratio, and extends to video through a lightweight spatio-temporal encoder that attends jointly to the patch tokens of all frames; the text tower embeds text of any length in many languages.
-                            Under one zero-shot protocol covering 37 image and video benchmarks at four resolutions, we compare Clipstral with 13 open-weight encoders up to 4B parameters.
-                            Clipstral is the strongest image and video retriever, leading on long-caption and multilingual retrieval, and ranks second on image and video classification, behind models 1.7–2× larger.
-                            Accuracy holds across all tested resolutions (224–1036 px), and the model pushes the accuracy–size Pareto frontier for image and video classification and retrieval.
-                            We also introduce V∗-classification, a zero-shot benchmark of small details in native high-resolution images.
-                            On full images, every evaluated model scores within 10 points of chance on this benchmark, exposing fine-detail recognition as an open problem.
-                            The model weights, inference code and benchmark are released under an open license.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <!-- end of Clipstral 2026 -->
-
-             <!-- PAdaNorm 2026 -->
-             <div class="row">
-                <div class="col-xs-10 col-sm-4 col-md-4">
-                    <a class="thumbnail">
-                        <img src="./content/media/padanorm.png" width="1446" height="968" loading="lazy" style="max-width: 75%; margin: 0 auto;"
-                             alt="One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates">
-                    </a>
-                </div>
-                <div class="col-xs-12 col-sm-8 col-md-8">
-                    <strong>One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates</strong> </br>
-                    Emmanuel Gottlob, <u>Hugo Thimonier</u>, Ludovico Buizza, August Martens, Alexandre Gavaudan, Thiago Guzella<br>
-                    <em>arXiv, 2026.</em><br>
-                    <a href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs" rel="noopener noreferrer">pdf</button></a>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex8">
-                        bibtex
-                    </button>
-                    <div id="bibtex8" class="collapse">
-                        <!-- Hidden message that will appear when BibTeX is shown -->
-                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                            Click anywhere on the box bellow to highlight complete record.
+}</pre>
                         </div>
-                        <pre class="bibtex-pre"><tt>@misc{gottlob2026onewaycoupling,
+                    </div>
+                </article>
+
+                <!-- PAdaNorm 2026 -->
+                <article class="pub-card" data-topics="vision-physics">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for PAdaNorm">
+                        <img src="./content/media/padanorm.png" width="1446" height="968" loading="lazy"
+                             alt="One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates">
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge venue-badge--preprint">arXiv 2026</span>
+                        </div>
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer">One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates</a>
+                        </h3>
+                        <p class="pub-authors">
+                            Emmanuel Gottlob, <span class="author-me">Hugo Thimonier</span>, Ludovico Buizza, August Martens, Alexandre Gavaudan, Thiago Guzella
+                        </p>
+                        <p class="pub-venue">arXiv, 2026.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/abs/2610.14687" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract8" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex8" aria-expanded="false">BibTeX</button>
+                        </div>
+
+                        <div id="abstract8" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                Many physical systems exhibit one-way coupling: exogenous fields such as medium density or obstacle geometry influence the dynamics without being affected by them.
+                                We investigate how explicitly representing these fields can improve the accuracy and computational efficiency of transformer-based PDE surrogates.
+                                Building on spatially adaptive normalization, we introduce Patchwise Adaptive Normalization (PAdaNorm), which partitions exogenous fields into patches aligned with the state tokenization.
+                                We evaluate PAdaNorm on datasets from three different domains, using a Walrus-inspired transformer architecture.
+                                Across the three PDE families, PAdaNorm is on par with or up to 16% better than parameter-matched baselines in mean long-horizon variance-scaled RMSE on 60-step autoregressive rollouts.
+                                We also find that PAdaNorm better maintains hard physical constraints over long rollouts, such as preventing flow into impenetrable solid regions in porous media.
+                                When the conditioning is static, PAdaNorm caches the conditioning embeddings once and reuses them across the entire rollout, reducing inference FLOPs per step by up to 36% compared with parameter-matched baselines.
+                                An ablation over eight conditioning variants shows that modulating a single attention axis (temporal or spatial) suffices and that a lightweight shared MLP across blocks remains competitive with per-block projections.
+                            </p>
+                        </div>
+
+                        <div id="bibtex8" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@misc{gottlob2026onewaycoupling,
     title={One-Way Coupling via Patchwise Adaptive Normalization in Transformer Surrogates},
     author={Gottlob, Emmanuel and Thimonier, Hugo and Buizza, Ludovico and Martens, August and Gavaudan, Alexandre and Guzella, Thiago},
     year={2026},
@@ -444,177 +400,225 @@
     archivePrefix={arXiv},
     primaryClass={cs.LG},
     url={https://arxiv.org/abs/2610.14687},
-    }</tt></pre>
+}</pre>
+                        </div>
                     </div>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                            data-target="#abstract8">abstract
-                    </button>
-                    <div id="abstract8" class="collapse">
-                        <p style="text-align: justify;">
-                            Many physical systems exhibit one-way coupling: exogenous fields such as medium density or obstacle geometry influence the dynamics without being affected by them.
-                            We investigate how explicitly representing these fields can improve the accuracy and computational efficiency of transformer-based PDE surrogates.
-                            Building on spatially adaptive normalization, we introduce Patchwise Adaptive Normalization (PAdaNorm), which partitions exogenous fields into patches aligned with the state tokenization.
-                            We evaluate PAdaNorm on datasets from three different domains, using a Walrus-inspired transformer architecture.
-                            Across the three PDE families, PAdaNorm is on par with or up to 16% better than parameter-matched baselines in mean long-horizon variance-scaled RMSE on 60-step autoregressive rollouts.
-                            We also find that PAdaNorm better maintains hard physical constraints over long rollouts, such as preventing flow into impenetrable solid regions in porous media.
-                            When the conditioning is static, PAdaNorm caches the conditioning embeddings once and reuses them across the entire rollout, reducing inference FLOPs per step by up to 36% compared with parameter-matched baselines.
-                            An ablation over eight conditioning variants shows that modulating a single attention axis (temporal or spatial) suffices and that a lightweight shared MLP across blocks remains competitive with per-block projections.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <!-- end of PAdaNorm 2026 -->
+                </article>
 
-             <!-- EmoSLLM 2025 -->
-             <div class="row">
-                <div class="col-xs-10 col-sm-4 col-md-4">
-                    <a class="thumbnail">
+                <!-- EmoSLLM 2025 -->
+                <article class="pub-card" data-topics="multimodal">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for EmoSLLM">
                         <img src="./content/media/emosllm_.png" width="2428" height="962" loading="lazy"
                              alt="EmoSLLM: Parameter-Efficient Adaptation of LLMs for Speech Emotion Recognition">
-                    </a>
-                </div>
-                <div class="col-xs-12 col-sm-8 col-md-8">
-                    <strong>EmoSLLM: Parameter-Efficient Adaptation of LLMs for Speech Emotion Recognition</strong> </br>
-                    <u>Hugo Thimonier</u>, Antony Perzo, Renaud Seguier<br>
-                    <em>NeurIPS Workshop on Multimodal Representation Learning for Healthcare, 2025.</em><br>
-                    <a href="https://arxiv.org/abs/2508.14130" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs" rel="noopener noreferrer">pdf</button></a>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex6">
-                        bibtex
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
                     </button>
-                    <div id="bibtex6" class="collapse">
-                        <!-- Hidden message that will appear when BibTeX is shown -->
-                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                            Click anywhere on the box bellow to highlight complete record.
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge">NeurIPS Workshop 2025</span>
                         </div>
-                        <pre class="bibtex-pre"><tt>@inproceedings{thimonier2025emosllmparameterefficientadaptationllms,
-    title={{EmoSLLM}: Parameter-Efficient Adaptation of {LLM}s for Speech Emotion Recognition}, 
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/abs/2508.14130" target="_blank" rel="noopener noreferrer">EmoSLLM: Parameter-Efficient Adaptation of LLMs for Speech Emotion Recognition</a>
+                        </h3>
+                        <p class="pub-authors">
+                            <span class="author-me">Hugo Thimonier</span>, Antony Perzo, Renaud Seguier
+                        </p>
+                        <p class="pub-venue">NeurIPS Workshop on Multimodal Representation Learning for Healthcare, 2025.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/abs/2508.14130" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract6" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex6" aria-expanded="false">BibTeX</button>
+                        </div>
+
+                        <div id="abstract6" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                Emotion recognition from speech is a challenging task that requires
+                                capturing both linguistic and paralinguistic cues, with critical
+                                applications in human-computer interaction and mental health monitoring.
+                                Recent works have highlighted the ability of Large Language Models (LLMs)
+                                to perform tasks outside of the sole natural language area. In particular,
+                                recent approaches have investigated coupling LLMs with other data modalities
+                                by using pre-trained backbones and different fusion mechanisms. This work
+                                proposes a novel approach that fine-tunes an LLM with audio and text
+                                representations for emotion prediction. Our method first extracts audio
+                                features using an audio feature extractor, which are then mapped into
+                                the LLM's representation space via a learnable interfacing module.
+                                The LLM takes as input (1) the transformed audio features,
+                                (2) additional features in the form of natural language (e.g., the transcript),
+                                and (3) a textual prompt describing the emotion prediction task.
+                                To efficiently adapt the LLM to this multimodal task, we employ
+                                Low-Rank Adaptation (LoRA), enabling parameter-efficient fine-tuning.
+                                Experimental results on standard emotion recognition benchmarks
+                                demonstrate that our model outperforms all but one existing Speech-Text
+                                LLMs in the literature, while requiring less than half the parameters
+                                of competing approaches. This highlights our approach's effectiveness in
+                                integrating multi-modal inputs for speech-based emotion understanding
+                                while maintaining significant computational efficiency.
+                            </p>
+                        </div>
+
+                        <div id="bibtex6" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@inproceedings{thimonier2025emosllmparameterefficientadaptationllms,
+    title={{EmoSLLM}: Parameter-Efficient Adaptation of {LLM}s for Speech Emotion Recognition},
     author={Hugo Thimonier and Antony Perzo and Renaud Seguier},
-    year={2025},
     booktitle={NeurIPS Workshop on Multimodal Representation Learning for Healthcare},
     year={2025},
     url={https://openreview.net/forum?id=huMNytWWaq}
-    }</tt></pre>
+}</pre>
+                        </div>
                     </div>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                            data-target="#abstract6">abstract
-                    </button>
-                    <div id="abstract6" class="collapse">
-                        <p style="text-align: justify;">
-                            Emotion recognition from speech is a challenging task that requires 
-                            capturing both linguistic and paralinguistic cues, with critical 
-                            applications in human-computer interaction and mental health monitoring. 
-                            Recent works have highlighted the ability of Large Language Models (LLMs) 
-                            to perform tasks outside of the sole natural language area. In particular, 
-                            recent approaches have investigated coupling LLMs with other data modalities 
-                            by using pre-trained backbones and different fusion mechanisms. This work 
-                            proposes a novel approach that fine-tunes an LLM with audio and text 
-                            representations for emotion prediction. Our method first extracts audio 
-                            features using an audio feature extractor, which are then mapped into 
-                            the LLM's representation space via a learnable interfacing module. 
-                            The LLM takes as input (1) the transformed audio features, 
-                            (2) additional features in the form of natural language (e.g., the transcript), 
-                            and (3) a textual prompt describing the emotion prediction task. 
-                            To efficiently adapt the LLM to this multimodal task, we employ 
-                            Low-Rank Adaptation (LoRA), enabling parameter-efficient fine-tuning. 
-                            Experimental results on standard emotion recognition benchmarks 
-                            demonstrate that our model outperforms all but one existing Speech-Text 
-                            LLMs in the literature, while requiring less than half the parameters 
-                            of competing approaches. This highlights our approach's effectiveness in 
-                            integrating multi-modal inputs for speech-based emotion understanding 
-                            while maintaining significant computational efficiency. 
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <!-- end of EmoSLLM 2025 -->
+                </article>
 
-             <!-- ICLR 2025 -->
-             <div class="row">
-                <div class="col-xs-10 col-sm-4 col-md-4">
-                    <a class="thumbnail">
+                <!-- ICLR 2025 -->
+                <article class="pub-card" data-topics="tabular">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for T-JEPA">
                         <img src="./content/media/t_jepa.png" width="2554" height="1532" loading="lazy"
                              alt="T-JEPA: Augmentation-Free Self-Supervised Learning for Tabular Data">
-                    </a>
-                </div>
-                <div class="col-xs-12 col-sm-8 col-md-8">
-                    <strong>T-JEPA: Augmentation-Free Self-Supervised Learning for Tabular Data</strong> </br>
-                    <u>Hugo Thimonier</u>, José Lucas De Melo Costa, Fabrice Popineau, Arpad Rimmel and Bich-Liên Doan<br>
-                    <em>Thirteenth International Conference on Learning Representations, ICLR 2025.</em><br>
-                    <a href="https://arxiv.org/abs/2410.05016" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs" rel="noopener noreferrer">pdf</button></a>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex5">
-                        bibtex
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
                     </button>
-                    <div id="bibtex5" class="collapse">
-                        <!-- Hidden message that will appear when BibTeX is shown -->
-                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                            Click anywhere on the box bellow to highlight complete record.
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge">ICLR 2025</span>
                         </div>
-                        <pre class="bibtex-pre"><tt>@inproceedings{thimonier2025tjepa,
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/abs/2410.05016" target="_blank" rel="noopener noreferrer">T-JEPA: Augmentation-Free Self-Supervised Learning for Tabular Data</a>
+                        </h3>
+                        <p class="pub-authors">
+                            <span class="author-me">Hugo Thimonier</span>, José Lucas De Melo Costa, Fabrice Popineau, Arpad Rimmel and Bich-Liên Doan
+                        </p>
+                        <p class="pub-venue">Thirteenth International Conference on Learning Representations, ICLR 2025.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/abs/2410.05016" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract5" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex5" aria-expanded="false">BibTeX</button>
+                            <a class="pub-btn" href="https://github.com/jose-melo/t-jepa" target="_blank" rel="noopener noreferrer">Code</a>
+                        </div>
+
+                        <div id="abstract5" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                Self-supervision is often used for pre-training to foster performance
+                                on a downstream task by constructing meaningful representations of samples.
+                                Self-supervised learning (SSL) generally involves generating different
+                                views of the same sample and thus requires data augmentations that are
+                                challenging to construct for tabular data. This constitutes one of
+                                the main challenges of self-supervision for structured data. In the
+                                present work, we propose a novel augmentation-free SSL method for
+                                tabular data. Our approach, T-JEPA, relies on a Joint Embedding Predictive
+                                Architecture (JEPA) and is akin to mask reconstruction in the latent space.
+                                It involves predicting the latent representation of one subset of features
+                                from the latent representation of a different subset within the same sample,
+                                thereby learning rich representations without augmentations. We use our method
+                                as a pre-training technique and train several deep classifiers on the obtained
+                                representation. Our experimental results demonstrate a substantial improvement
+                                in both classification and regression tasks, outperforming models trained
+                                directly on samples in their original data space. Moreover, T-JEPA enables
+                                some methods to consistently outperform or match the performance of
+                                traditional methods likes Gradient Boosted Decision Trees. To understand why,
+                                we extensively characterize the obtained representations and show that
+                                T-JEPA effectively identifies relevant features for downstream tasks
+                                without access to the labels. Additionally, we introduce regularization
+                                tokens, a novel regularization method critical for training of
+                                JEPA-based models on structured data.
+                            </p>
+                        </div>
+
+                        <div id="bibtex5" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@inproceedings{thimonier2025tjepa,
     title={T-JEPA: Augmentation-Free Self-Supervised Learning for Tabular Data},
     author={Hugo Thimonier and José Lucas De Melo Costa and Fabrice Popineau and Arpad Rimmel and Bich-Liên Doan},
     booktitle={The Thirteenth International Conference on Learning Representations},
     year={2025},
     url={https://openreview.net/forum?id=gx3LMRB15C}
-    }</tt></pre>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                            data-target="#abstract5">abstract
-                    </button>
-                    <div id="abstract5" class="collapse">
-                        <p style="text-align: justify;">
-                            Self-supervision is often used for pre-training to foster performance 
-                            on a downstream task by constructing meaningful representations of samples.
-                            Self-supervised learning (SSL) generally involves generating different 
-                            views of the same sample and thus requires data augmentations that are 
-                            challenging to construct for tabular data. This constitutes one of 
-                            the main challenges of self-supervision for structured data. In the 
-                            present work, we propose a novel augmentation-free SSL method for 
-                            tabular data. Our approach, T-JEPA, relies on a Joint Embedding Predictive 
-                            Architecture (JEPA) and is akin to mask reconstruction in the latent space. 
-                            It involves predicting the latent representation of one subset of features 
-                            from the latent representation of a different subset within the same sample, 
-                            thereby learning rich representations without augmentations. We use our method 
-                            as a pre-training technique and train several deep classifiers on the obtained 
-                            representation. Our experimental results demonstrate a substantial improvement 
-                            in both classification and regression tasks, outperforming models trained 
-                            directly on samples in their original data space. Moreover, T-JEPA enables 
-                            some methods to consistently outperform or match the performance of 
-                            traditional methods likes Gradient Boosted Decision Trees. To understand why, 
-                            we extensively characterize the obtained representations and show that 
-                            T-JEPA effectively identifies relevant features for downstream tasks 
-                            without access to the labels. Additionally, we introduce regularization 
-                            tokens, a novel regularization method critical for training of 
-                            JEPA-based models on structured data. 
-                        </p>
-                    </div>
-                    <a href="https://github.com/jose-melo/t-jepa" target="_blank" rel="noopener noreferrer"
-                    ><button type="button" class="btn btn-primary btn-xs">project page</button></a>
-                </div>
-            </div>
-            <!-- end of TJEPA 2025 -->
-
-             <!-- CIKM 2024 -->
-             <div class="row">
-                <div class="col-xs-10 col-sm-4 col-md-4">
-                    <a class="thumbnail">
-                        <img src="./content/media/miniature_making_param.png" width="1896" height="852" loading="lazy"
-                             alt="Making Parametric Anomaly Detection on Tabular Data Non-Parametric Again">
-                    </a>
-                </div>
-                <div class="col-xs-12 col-sm-8 col-md-8">
-                    <strong>Retrieval Augmented Deep Anomaly Detection for Tabular Data</strong> </br>
-                    <u>Hugo Thimonier</u>, Fabrice Popineau, Arpad Rimmel and Bich-Liên Doan<br>
-                    <em>33rd ACM International Conference on Information and Knowledge Management, CIKM '24</em>.<br>
-                    <a href="https://arxiv.org/abs/2401.17052" target="_blank"><button type="button" class="btn btn-primary btn-xs">pdf</button></a>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex4">
-                        bibtex
-                    </button>
-                    <div id="bibtex4" class="collapse">
-                        <!-- Hidden message that will appear when BibTeX is shown -->
-                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                            Click anywhere on the box bellow to highlight complete record.
+}</pre>
                         </div>
-                        <pre class="bibtex-pre"><tt>@inproceedings{thimonier2024making, 
+                    </div>
+                </article>
+
+                <!-- CIKM 2024 -->
+                <article class="pub-card" data-topics="tabular anomaly">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for Retrieval Augmented Deep Anomaly Detection">
+                        <img src="./content/media/miniature_making_param.png" width="1896" height="852" loading="lazy"
+                             alt="Retrieval Augmented Deep Anomaly Detection for Tabular Data">
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge">CIKM 2024</span>
+                        </div>
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/abs/2401.17052" target="_blank" rel="noopener noreferrer">Retrieval Augmented Deep Anomaly Detection for Tabular Data</a>
+                        </h3>
+                        <p class="pub-authors">
+                            <span class="author-me">Hugo Thimonier</span>, Fabrice Popineau, Arpad Rimmel and Bich-Liên Doan
+                        </p>
+                        <p class="pub-venue">33rd ACM International Conference on Information and Knowledge Management, CIKM '24.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/abs/2401.17052" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract4" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex4" aria-expanded="false">BibTeX</button>
+                            <a class="pub-btn" href="https://github.com/hugothimonier/Making-Parametric-Anomaly-Detection-on-Tabular-Data-Non-Parametric-Again" target="_blank" rel="noopener noreferrer">Code</a>
+                        </div>
+
+                        <div id="abstract4" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                Deep learning for tabular data has garnered increasing attention in recent years,
+                                yet employing deep models for structured data remains challenging. While these
+                                models excel with unstructured data, their efficacy with structured data has
+                                been limited. Recent research has introduced retrieval-augmented models to
+                                address this gap, demonstrating promising results in supervised tasks such as
+                                classification and regression. In this work, we investigate using retrieval-augmented
+                                models for anomaly detection on tabular data. We propose a reconstruction-based
+                                approach in which a transformer model learns to reconstruct masked features
+                                of normal samples. We test the effectiveness of KNN-based and attention-based
+                                modules to select relevant samples to help in the reconstruction process of the
+                                target sample. Our experiments on a benchmark of 31 tabular datasets reveal that
+                                augmenting this reconstruction-based anomaly detection (AD) method with sample-sample
+                                dependencies via retrieval modules significantly boosts performance. The present
+                                work supports the idea that retrieval module are useful to augment any deep
+                                AD method to enhance anomaly detection on tabular data.
+                            </p>
+                        </div>
+
+                        <div id="bibtex4" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@inproceedings{thimonier2024making,
     series={CIKM ’24},
     title={Retrieval Augmented Deep Anomaly Detection for Tabular Data},
     volume={35},
@@ -627,58 +631,73 @@
     month=oct,
     pages={2250–2259},
     collection={CIKM ’24}
-    }</tt></pre>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                            data-target="#abstract4">abstract
-                    </button>
-                    <div id="abstract4" class="collapse">
-                        <p style="text-align: justify;">
-                            Deep learning for tabular data has garnered increasing attention in recent years,
-                            yet employing deep models for structured data remains challenging. While these
-                            models excel with unstructured data, their efficacy with structured data has 
-                            been limited. Recent research has introduced retrieval-augmented models to 
-                            address this gap, demonstrating promising results in supervised tasks such as
-                            classification and regression. In this work, we investigate using retrieval-augmented
-                            models for anomaly detection on tabular data. We propose a reconstruction-based 
-                            approach in which a transformer model learns to reconstruct masked features 
-                            of normal samples. We test the effectiveness of KNN-based and attention-based
-                            modules to select relevant samples to help in the reconstruction process of the 
-                            target sample. Our experiments on a benchmark of 31 tabular datasets reveal that 
-                            augmenting this reconstruction-based anomaly detection (AD) method with sample-sample 
-                            dependencies via retrieval modules significantly boosts performance. The present 
-                            work supports the idea that retrieval module are useful to augment any deep 
-                            AD method to enhance anomaly detection on tabular data.
-                        </p>
-                    </div>
-                    <a href="https://github.com/hugothimonier/Making-Parametric-Anomaly-Detection-on-Tabular-Data-Non-Parametric-Again" target="_blank" rel="noopener noreferrer"
-                    ><button type="button" class="btn btn-primary btn-xs">project page</button></a>
-                </div>
-            </div>
-            <!-- end of CIKM 2024 -->
-
-                    <!-- ICML 2024 -->
-                    <div class="row">
-                        <div class="col-xs-10 col-sm-4 col-md-4">
-                            <a class="thumbnail">
-                                <img src="./content/media/NPT-AD.png" width="1492" height="579" loading="lazy"
-                                     alt="NPT-AD">
-                            </a>
+}</pre>
                         </div>
-                        <div class="col-xs-12 col-sm-8 col-md-8">
-                            <strong>Beyond Individual Input for Deep Anomaly Detection on Tabular Data</strong> </br>
-                            <u>Hugo Thimonier</u>, Fabrice Popineau, Arpad Rimmel and Bich-Liên Doan<br>
-                            <em>41st International Conference on Machine Learning, ICML 2024</em>.<br>
-                            <a href="https://arxiv.org/pdf/2305.15121" target="_blank"><button type="button" class="btn btn-primary btn-xs">pdf</button></a>
-                            <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex3">
-                                bibtex
-                            </button>
-                            <div id="bibtex3" class="collapse">
-                                <!-- Hidden message that will appear when BibTeX is shown -->
-                                <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                                    Click anywhere on the box bellow to highlight complete record.
-                                </div>
-                                <pre class="bibtex-pre"><tt>@InProceedings{pmlr-v235-thimonier24a,
+                    </div>
+                </article>
+
+                <!-- ICML 2024 -->
+                <article class="pub-card" data-topics="tabular anomaly">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for NPT-AD">
+                        <img src="./content/media/NPT-AD.png" width="1492" height="579" loading="lazy"
+                             alt="Beyond Individual Input for Deep Anomaly Detection on Tabular Data (NPT-AD)">
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge">ICML 2024</span>
+                        </div>
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/pdf/2305.15121" target="_blank" rel="noopener noreferrer">Beyond Individual Input for Deep Anomaly Detection on Tabular Data</a>
+                        </h3>
+                        <p class="pub-authors">
+                            <span class="author-me">Hugo Thimonier</span>, Fabrice Popineau, Arpad Rimmel and Bich-Liên Doan
+                        </p>
+                        <p class="pub-venue">41st International Conference on Machine Learning, ICML 2024.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/pdf/2305.15121" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract3" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex3" aria-expanded="false">BibTeX</button>
+                            <a class="pub-btn" href="https://github.com/hugothimonier/NPT-AD" target="_blank" rel="noopener noreferrer">Code</a>
+                        </div>
+
+                        <div id="abstract3" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                Anomaly detection is vital in many domains, such as finance, healthcare,
+                                and cybersecurity. In this paper, we propose a novel deep anomaly
+                                detection method for tabular data that leverages Non-Parametric
+                                Transformers (NPTs), a model initially proposed for supervised tasks,
+                                to capture both feature-feature and sample-sample dependencies.
+                                In a reconstruction-based framework, we train the NPT to reconstruct
+                                masked features of normal samples. In a non-parametric fashion,
+                                we leverage the whole training set during inference and use
+                                the model's ability to reconstruct the masked features to generate
+                                an anomaly score. To the best of our knowledge, this is the first work
+                                to successfully combine feature-feature and sample-sample dependencies for
+                                anomaly detection on tabular datasets. Through extensive experiments on
+                                31 benchmark tabular datasets, we demonstrate that our method achieves
+                                state-of-the-art performance, outperforming existing methods by 2.4% and 1.2%
+                                in terms of F1-score and AUROC, respectively. Our ablation study provides
+                                evidence that modeling both types of dependencies is crucial for
+                                anomaly detection on tabular data.
+                            </p>
+                        </div>
+
+                        <div id="bibtex3" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@InProceedings{pmlr-v235-thimonier24a,
     title = {Beyond Individual Input for Deep Anomaly Detection on Tabular Data},
     author = {Thimonier, Hugo and Popineau, Fabrice and Rimmel, Arpad and Doan, Bich-Li\^{e}n},
     booktitle = {Proceedings of the 41st International Conference on Machine Learning},
@@ -687,200 +706,192 @@
     editor = {Salakhutdinov, Ruslan and Kolter, Zico and Heller, Katherine and Weller, Adrian and Oliver, Nuria and Scarlett, Jonathan and Berkenkamp, Felix},
     volume = {235},
     series = {Proceedings of Machine Learning Research},
-    month =  {21--27 Jul},
+    month = {21--27 Jul},
     publisher = {PMLR},
     pdf = {https://raw.githubusercontent.com/mlresearch/v235/main/assets/thimonier24a/thimonier24a.pdf},
     url = {https://proceedings.mlr.press/v235/thimonier24a.html},
-    }</tt></pre>
-                            </div>
-                            <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                                    data-target="#abstract3">abstract
-                            </button>
-                            <div id="abstract3" class="collapse">
-                                <p style="text-align: justify;">
-                                    Anomaly detection is vital in many domains, such as finance, healthcare, 
-                                    and cybersecurity. In this paper, we propose a novel deep anomaly 
-                                    detection method for tabular data that leverages Non-Parametric 
-                                    Transformers (NPTs), a model initially proposed for supervised tasks, 
-                                    to capture both feature-feature and sample-sample dependencies. 
-                                    In a reconstruction-based framework, we train the NPT to r
-                                    econstruct masked features of normal samples. In a non-parametric fashion, 
-                                    we leverage the whole training set during inference and use 
-                                    the model's ability to reconstruct the masked features to generate 
-                                    an anomaly score. To the best of our knowledge, this is the first work 
-                                    to successfully combine feature-feature and sample-sample dependencies for 
-                                    anomaly detection on tabular datasets. Through extensive experiments on 
-                                    31 benchmark tabular datasets, we demonstrate that our method achieves 
-                                    state-of-the-art performance, outperforming existing methods by 2.4% and 1.2%
-                                    in terms of F1-score and AUROC, respectively. Our ablation study provides 
-                                    evidence that modeling both types of dependencies is crucial for 
-                                    anomaly detection on tabular data.
-                                </p>
-                            </div>
-                            <a href="https://github.com/hugothimonier/NPT-AD" target="_blank" rel="noopener noreferrer"
-                            ><button type="button" class="btn btn-primary btn-xs">project page</button></a>
+}</pre>
                         </div>
                     </div>
-                    <!-- end of NeurIPS 2023 -->
+                </article>
 
-
-            <!-- IJCNN 2022 -->
-            <div class="row">
-                <div class="col-xs-10 col-sm-4 col-md-4">
-                    <a class="thumbnail">
+                <!-- IJCNN 2022 -->
+                <article class="pub-card" data-topics="tabular anomaly">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for TracInAD">
                         <img src="./content/media/tracinad.png" width="1502" height="902" loading="lazy"
-                             alt="TracInAD">
-                    </a>
-                </div>
-                <div class="col-xs-12 col-sm-8 col-md-8">
-                    <strong>TracInAD: Measuring Influence for Anomaly Detection</strong> </br>
-                    <u>Hugo Thimonier</u>, Fabrice Popineau, Arpad Rimmel, Bich-Liên Doan and Fabrice Daniel<br>
-                    <em>International Joint Conference on Neural Networks, IJCNN 2022</em>.<br>
-                    <a href="https://arxiv.org/abs/2205.01362" target="_blank"><button type="button" class="btn btn-primary btn-xs">pdf</button></a>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex2">
-                        bibtex
+                             alt="TracInAD: Measuring Influence for Anomaly Detection">
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
                     </button>
-                    <div id="bibtex2" class="collapse">
-                    <!-- Hidden message that will appear when BibTeX is shown -->
-                    <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                        Click anywhere on the box bellow to highlight complete record.
-                    </div>
-                    <pre class="bibtex-pre"><tt>@inproceedings{thimonier2022,
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge">IJCNN 2022</span>
+                            <span class="venue-badge venue-badge--oral">Oral</span>
+                        </div>
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/abs/2205.01362" target="_blank" rel="noopener noreferrer">TracInAD: Measuring Influence for Anomaly Detection</a>
+                        </h3>
+                        <p class="pub-authors">
+                            <span class="author-me">Hugo Thimonier</span>, Fabrice Popineau, Arpad Rimmel, Bich-Liên Doan and Fabrice Daniel
+                        </p>
+                        <p class="pub-venue">International Joint Conference on Neural Networks, IJCNN 2022.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/abs/2205.01362" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract2" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex2" aria-expanded="false">BibTeX</button>
+                            <a class="pub-btn" href="https://github.com/TracInAD/TracInAD" target="_blank" rel="noopener noreferrer">Code</a>
+                        </div>
+
+                        <div id="abstract2" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                As with many other tasks, neural networks prove
+                                very effective for anomaly detection purposes. However, very
+                                few deep-learning models are suited for detecting anomalies on
+                                tabular datasets. This paper proposes a novel methodology to
+                                flag anomalies based on TracIn, an influence measure initially
+                                introduced for explicability purposes. The proposed methods
+                                can serve to augment any unsupervised deep anomaly detection
+                                method. We test our approach using Variational Autoencoders
+                                and show that the average influence of a subsample of training
+                                points on a test point can serve as a proxy for abnormality. Our
+                                model proves to be competitive in comparison with state-of-the-art
+                                approaches: it achieves comparable or better performance
+                                in terms of detection accuracy on medical and cyber-security
+                                tabular benchmark data.
+                            </p>
+                        </div>
+
+                        <div id="bibtex2" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@inproceedings{thimonier2022,
     author={Thimonier, Hugo and Popineau, Fabrice and Rimmel, Arpad and Doan, Bich-Liên and Daniel, Fabrice},
     booktitle={2022 International Joint Conference on Neural Networks (IJCNN)},
-    title={{TracInAD}: Measuring Influence for Anomaly Detection}, 
+    title={{TracInAD}: Measuring Influence for Anomaly Detection},
     year={2022},
     volume={},
     number={},
     pages={1-6},
     doi={10.1109/IJCNN55064.2022.9892058}
-    }</tt></pre>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                            data-target="#abstract2">abstract
-                    </button>
-                    <div id="abstract2" class="collapse">
-                        <p style="text-align: justify;">
-                            As with many other tasks, neural networks prove
-                            very effective for anomaly detection purposes. However, very
-                            few deep-learning models are suited for detecting anomalies on
-                            tabular datasets. This paper proposes a novel methodology to
-                            flag anomalies based on TracIn, an influence measure initially
-                            introduced for explicability purposes. The proposed methods
-                            can serve to augment any unsupervised deep anomaly detection
-                            method. We test our approach using Variational Autoencoders
-                            and show that the average influence of a subsample of training
-                            points on a test point can serve as a proxy for abnormality. Our
-                            model proves to be competitive in comparison with state-of-the-
-                            art approaches: it achieves comparable or better performance
-                            in terms of detection accuracy on medical and cyber-security
-                            tabular benchmark data.
-                        </p>
-                    </div>
-                    <a href="https://github.com/TracInAD/TracInAD" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs">project page</button></a>
-                </div>
-            </div>
-            <!-- end of arXiv'21 -->
-
-
-            <!-- ICME 2021 -->
-            <div class="row">
-                <div class="col-xs-10 col-sm-4 col-md-4">
-                    <a class="thumbnail">
-                        <img src="./content/media/icme2021_miniature.PNG" width="1280" height="731" loading="lazy"
-                             alt="Learning Long Term Style Preserving Blind Video Temporal Consistency">
-                    </a>
-                </div>
-                <div class="col-xs-12 col-sm-8 col-md-8">
-                    <strong>Learning Long Term Style Preserving Blind Video Temporal Consistency</strong> </br>
-                    <u>Hugo Thimonier</u>, Julien Despois, Robin Kips, Matthieu Perrot<br>
-                    <em>IEEE International Conference on Multimedia and Expo, ICME 2021</em>.<br>
-                    <a href="https://arxiv.org/abs/2103.07278" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs">pdf</button></a>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse" data-target="#bibtex1">
-                        bibtex
-                    </button>
-                    <div id="bibtex1" class="collapse">
-                        <!-- Hidden message that will appear when BibTeX is shown -->
-                        <div class="bibtex-message" style="display: none; color: grey; font-size: 12px;">
-                            Click anywhere on the box bellow to highlight complete record.
+}</pre>
                         </div>
-                        <pre class="bibtex-pre"><tt>@inproceedings{thimonier2021,
-        author={Thimonier, Hugo and Despois, Julien and Kips, Robin and Perrot, Matthieu},
-        booktitle={2021 IEEE International Conference on Multimedia and Expo (ICME)}, 
-        title={Learning Long Term Style Preserving Blind Video Temporal Consistency}, 
-        year={2021},
-        volume={},
-        number={},
-        pages={1-6},
-        doi={10.1109/ICME51207.2021.9428445}
-        }</tt></pre>
                     </div>
-                    <button type="button" class="btn btn-primary btn-xs" data-toggle="collapse"
-                            data-target="#abstract1">abstract
+                </article>
+
+                <!-- ICME 2021 -->
+                <article class="pub-card" data-topics="vision-physics">
+                    <button type="button" class="pub-figure-btn" aria-label="Enlarge figure for Blind Video Temporal Consistency">
+                        <img src="./content/media/icme2021_miniature.PNG" width="1280" height="731" loading="lazy"
+                             alt="Learning Long-Term Style-Preserving Blind Video Temporal Consistency">
+                        <span class="pub-zoom-hint" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </span>
                     </button>
-                    <div id="abstract1" class="collapse">
-                        <p style="text-align: justify;">
-                            When trying to independently apply image-trained algorithms
-                            to successive frames in videos, noxious flickering tends to appear. 
-                            State-of-the-art post-processing techniques that aim at
-                            fostering temporal consistency, generate other temporal artifacts
-                            and visually alter the style of videos. We propose a post-
-                            processing model, agnostic to the transformation applied to
-                            videos (e.g. style transfer, image manipulation using GANs,
-                            etc.), in the form of a recurrent neural network. Our model
-                            is trained using a Ping Pong procedure and its corresponding 
-                            loss, recently introduced for GAN video generation, as
-                            well as a novel style preserving perceptual loss. The former
-                            improves long-term temporal consistency learning, while the
-                            latter fosters style preservation. We evaluate our model on the
-                            DAVIS and videvo.net datasets and show that our approach
-                            offers state-of-the-art results concerning flicker removal, and
-                            better keeps the overall style of the videos than previous approaches.
+
+                    <div class="pub-body">
+                        <div class="pub-badges">
+                            <span class="venue-badge">ICME 2021</span>
+                            <span class="venue-badge venue-badge--oral">Oral</span>
+                        </div>
+                        <h3 class="pub-title">
+                            <a href="https://arxiv.org/abs/2103.07278" target="_blank" rel="noopener noreferrer">Learning Long-Term Style-Preserving Blind Video Temporal Consistency</a>
+                        </h3>
+                        <p class="pub-authors">
+                            <span class="author-me">Hugo Thimonier</span>, Julien Despois, Robin Kips, Matthieu Perrot
                         </p>
+                        <p class="pub-venue">IEEE International Conference on Multimedia and Expo, ICME 2021.</p>
+
+                        <div class="pub-actions">
+                            <a class="pub-btn pub-btn--primary" href="https://arxiv.org/abs/2103.07278" target="_blank" rel="noopener noreferrer">PDF</a>
+                            <button type="button" class="pub-btn" data-panel-target="abstract1" aria-expanded="false">Abstract</button>
+                            <button type="button" class="pub-btn" data-panel-target="bibtex1" aria-expanded="false">BibTeX</button>
+                            <a class="pub-btn" href="https://hugothimonier.github.io/StylePreservingTimeConsistency/" target="_blank" rel="noopener noreferrer">Project Page</a>
+                        </div>
+
+                        <div id="abstract1" class="pub-panel" hidden>
+                            <p class="pub-abstract-text">
+                                When trying to independently apply image-trained algorithms
+                                to successive frames in videos, noxious flickering tends to appear.
+                                State-of-the-art post-processing techniques that aim at
+                                fostering temporal consistency generate other temporal artifacts
+                                and visually alter the style of videos. We propose a post-processing
+                                model, agnostic to the transformation applied to
+                                videos (e.g. style transfer, image manipulation using GANs,
+                                etc.), in the form of a recurrent neural network. Our model
+                                is trained using a Ping Pong procedure and its corresponding
+                                loss, recently introduced for GAN video generation, as
+                                well as a novel style preserving perceptual loss. The former
+                                improves long-term temporal consistency learning, while the
+                                latter fosters style preservation. We evaluate our model on the
+                                DAVIS and videvo.net datasets and show that our approach
+                                offers state-of-the-art results concerning flicker removal, and
+                                better keeps the overall style of the videos than previous approaches.
+                            </p>
+                        </div>
+
+                        <div id="bibtex1" class="pub-panel" hidden>
+                            <div class="bibtex-toolbar">
+                                <span class="bibtex-label">BibTeX</span>
+                                <button type="button" class="copy-bibtex-btn">
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
+                            <pre class="bibtex-pre">@inproceedings{thimonier2021,
+    author={Thimonier, Hugo and Despois, Julien and Kips, Robin and Perrot, Matthieu},
+    booktitle={2021 IEEE International Conference on Multimedia and Expo (ICME)},
+    title={Learning Long Term Style Preserving Blind Video Temporal Consistency},
+    year={2021},
+    volume={},
+    number={},
+    pages={1-6},
+    doi={10.1109/ICME51207.2021.9428445}
+}</pre>
+                        </div>
                     </div>
-                    <a href="https://hugothimonier.github.io/StylePreservingTimeConsistency/" target="_blank" rel="noopener noreferrer"><button type="button" class="btn btn-primary btn-xs">project page</button></a>
-                </div>
+                </article>
             </div>
-            <!-- end of ICME 21 -->
+        </section>
+    </main>
 
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="site-container footer-inner">
+            <span>© Hugo Thimonier · Last update: <span id="lastUpdate"></span></span>
+            <div class="footer-links">
+                <a href="mailto:thimonier.hugo@gmail.com">Email</a>
+                <a href="https://github.com/hugothimonier" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="#top">Back to top ↑</a>
+            </div>
         </div>
-    </div> <!-- end of projects -->
+    </footer>
 
-
-    <hr>
-
-    <div class="container">
-        <footer>
-            <p align="right"><small>Copyright © Hugo Thimonier &nbsp;/&nbsp; Last update: 
-                <span id="lastUpdate"></span></small></p>
-        </footer>
-        <div style="height:10px;"></div>
+    <!-- Figure Lightbox -->
+    <div class="lightbox" id="figureLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+        <div class="lightbox-dialog">
+            <div class="lightbox-header">
+                <p class="lightbox-caption" id="lightboxCaption"></p>
+                <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close figure preview">&times;</button>
+            </div>
+            <div class="lightbox-body">
+                <img id="lightboxImg" src="" alt="">
+            </div>
+        </div>
     </div>
 
-    <!-- Bootstrap core JavaScript -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="js/jquery-1.11.1.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/docs.min.js"></script>
-
-    <!-- JavaScript for selecting the BibTeX and showing the message -->
-    <script src="js/copy.min.js"></script>
-
-    <script src="js/scale.fix.js"></script>
-    <script src="js/avatar-follow.js"></script>
-
-    <script>
-        // Get the last modified date of the document
-        const lastModified = new Date(document.lastModified);
-
-        // Create a date options object to format the date as Month YYYY
-        const options = { year: 'numeric', month: 'long' };
-
-        // Insert the formatted date into the span with ID 'lastUpdate'
-        document.getElementById('lastUpdate').textContent = lastModified.toLocaleDateString('en-US', options);
-    </script>
-
-
-</main>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/avatar-follow.js" defer></script>
 </body>
 </html>
